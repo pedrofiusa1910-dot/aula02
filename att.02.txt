@@ -1,0 +1,66 @@
+# Respostas da Atividade de Conceitos Git e GitHub
+
+## 1. Introdução e Conceitos
+
+1. Por que o Git é considerado um sistema de controle de versão distribuído?
+Resposta: Porque cada cópia de um repositório Git contém todo o histórico do projeto, permitindo trabalho offline e controle total de versões.
+
+2. Qual a diferença entre working directory, staging area e repository?
+Resposta:
+- Working Directory (Diretório de Trabalho): É a pasta onde os arquivos são editados.
+- Staging Area (Área de Preparação): É um local para preparar as mudanças que farão parte do próximo commit (arquivo de índice).
+- Repository (Repositório): É o banco de dados dentro da pasta .git onde o histórico do projeto é armazenado permanentemente.
+
+3. Para que serve o comando git clone?
+Resposta: Serve para copiar um repositório Git existente (geralmente remoto) para o seu computador, incluindo todo o histórico do projeto.
+
+4. Onde estão implementados fisicamente working directory, staging area e repository?
+Resposta: O Working Directory está na pasta do projeto. O Staging Area está no arquivo de índice (.git/index). O Repository (histórico e commits) está na pasta oculta .git.
+
+5. Quais os estados de um arquivo no repositório do git?
+Resposta: Untracked (não rastreado), Unmodified (não modificado), Modified (modificado) e Staged (preparado).
+
+6. Explique as possíveis transições de estado de um arquivo no repositório do git?
+Resposta:
+- Untracked/Modified para Staged: Usando o comando 'git add'.
+- Staged para Unmodified: Usando o comando 'git commit'.
+- Unmodified para Modified: Ao editar o arquivo.
+
+---
+
+## 2. Prática com Git Local
+
+*OBSERVAÇÃO: As respostas desta seção dependem da execução prática dos comandos da atividade.*
+
+Etapa 1 - Criar o repositório
+Pergunta: Qual foi a mensagem exibida após o comando git init e o que ela significa na prática?
+Resposta: A mensagem exibida é "Initialized empty Git repository in [caminho]". Na prática, isso cria a pasta oculta .git no seu diretório, inicializando o controle de versão.
+
+Etapa 2 - Adicionar arquivo e fazer commit
+1. Qual o estado do arquivo antes e depois do git add?
+Resposta: Antes do git add: Untracked. Depois do git add: Staged (preparado).
+2. O que significa o estado untracked e tracked ?
+Resposta: Untracked significa que o Git não está monitorando o arquivo. Tracked significa que o Git está ciente do arquivo.
+3. Qual o objetivo do git commit?
+Resposta: O objetivo do 'git commit' é registrar de forma permanente as mudanças que estão na Staging Area no histórico do repositório.
+4. Qual o estado do arquivo após o git commit ?
+Resposta: Unmodified (não modificado), pois a versão do Working Directory é idêntica à versão salva no último commit.
+
+Etapa 3 - Histórico e alterações
+1. O que o comando git diff mostra?
+Resposta: O 'git diff' mostra as diferenças entre o Working Directory e a Staging Area, ou entre o Working Directory e o último commit.
+2. Qual commit está atualmente apontado por HEAD?
+Resposta: O HEAD aponta para o último commit da branch atual.
+
+Etapa 4 - Trabalhando com Branches
+1. Como verificar em qual branch você está?
+Resposta: Com o comando 'git branch' ou 'git status'.
+2. O que acontece se você rodar git merge nova-feature estando na branch principal?
+Resposta: O Git tentará unir as alterações da branch 'nova-feature' na branch principal.
+
+---
+
+## 3. Conectando ao GitHub
+
+1. O que significa `-u` ou `--set-upstream` no comando `git push -u origin main`?
+Resposta: O `-u` (ou `--set-upstream`) é usado para criar o *tracking* (rastreamento). Ele associa a branch local atual à branch remota de mesmo
